@@ -1,7 +1,6 @@
 import csv
 from io import BytesIO
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from PIL import Image, UnidentifiedImageError
 import streamlit as st
@@ -32,22 +31,17 @@ def decode_image(image_bytes: bytes) -> Image.Image:
 coin_tab, game_tab = st.tabs(["동전 세기", "틀린 그림 찾기"])
 
 with coin_tab:
-    browser_url = st.context.url
-    browser_host = urlsplit(browser_url).hostname if browser_url is not None else None
-    local_photo_inputs_enabled = browser_host in {"localhost", "127.0.0.1", "::1"}
-
-    if local_photo_inputs_enabled:
-        input_mode = st.radio(
-            "이미지 입력 방법",
-            ["예제 선택", "파일 업로드", "카메라 촬영"],
-            horizontal=True,
-        )
-    else:
-        input_mode = "예제 선택"
-        st.info(
-            "외부 접속에서는 개인정보 보호를 위해 예제 사진만 사용할 수 있습니다. "
-            "파일 업로드와 카메라 입력은 비활성화되어 있습니다."
-        )
+    st.info(
+        "업로드하거나 촬영한 사진은 처리를 위해 이 앱으로 전송됩니다. "
+        "Community Cloud에서는 Streamlit 호스팅 환경으로 전송됩니다. "
+        "앱 코드는 사진을 저장하거나 로그에 기록하지 않고 외부 이미지 분석 서비스도 사용하지 않습니다. "
+        "호스팅 서비스의 자체 처리·보존 정책은 앱이 통제할 수 없습니다."
+    )
+    input_mode = st.radio(
+        "이미지 입력 방법",
+        ["예제 선택", "파일 업로드", "카메라 촬영"],
+        horizontal=True,
+    )
 
     image_bytes: bytes | None = None
     selected_example: Path | None = None
